@@ -120,6 +120,15 @@ interface CancelSwapMsg {
  - Submit the bider order.
  - Maker receive bider orders and decide if she/he want to accept the price.
 
+```ts
+interface BidMsg {
+  orderId: string,
+  offerringToken: Coin,
+  duration: u64,
+  completeTimestamp: u64,
+  creationTimestamp: u64
+}
+```
 
 ### Escrow mechanism
 
