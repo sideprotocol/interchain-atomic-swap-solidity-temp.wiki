@@ -60,10 +60,12 @@ pub struct AtomicSwapOrder {
     pub maker: MakeSwapMsg,
     pub status: Status,
     pub taker: Option<TakeSwapMsg>,
+    pub allowBid: boolean,
+    pub highestBidOrder: string,
     // In seconds
-    pub create_timestamp: u64,
-    pub cancel_timestamp: Option<Timestamp>,
-    pub complete_timestamp: Option<Timestamp>,
+    pub createTimestamp: u64,
+    pub cancelTimestamp: Option<Timestamp>,
+    pub completeTimestamp: Option<Timestamp>,
 }
 ```
 
