@@ -69,15 +69,37 @@ pub struct AtomicSwapOrder {
 
  - Make Transaction
 ```ts
-{}
+interface MakeSwapMsg {
+  // the tokens to be exchanged
+  sellToken: Coin
+  buyToken: Coin
+  // the maker's address
+  makerAddress: string
+  // if desiredTaker is specified,
+  // only the desiredTaker is allowed to take this order
+  // this is the address on the taker chain
+  desiredTaker: string
+  creationTimestamp: uint64
+  expirationTimestamp: uint64
+}
 ```
  - Take Transaction
 ```ts
-{}
+interface TakeSwapMsg {
+  orderId: string
+  // the tokens to be sold
+  sellToken: Coin
+  // the taker's address
+  takerAddress: string
+  creationTimestamp: uint64
+}
 ```
  - Cancel Transaction
 ```ts
-{}
+interface CancelSwapMsg {
+  orderId: string
+  makerAddress: string
+}
 ```
 
 ### Bid process
