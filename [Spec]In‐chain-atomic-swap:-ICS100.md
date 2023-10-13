@@ -1,0 +1,38 @@
+### Motivation
+Our goal is to create a contract that enables users to trade their tokens smoothly and securely.
+
+### Definitions
+
+- `Atomic Swap`: Think of it as a token trade that's quite straightforward – it either goes through as planned or doesn't happen at all. There are no other outcomes.
+- `Order`: This is when a user proposes a trade, saying, "I'm willing to exchange a certain amount of token A for a certain amount of token B." To ensure safety, the tokens involved are kept secure within the contract until the trade is finalized.
+- `Maker`: The maker is the user who initiates the trade, taking the first step in the process.
+- `Taker`: The taker, on the other hand, is the user who responds to an existing trade, essentially becoming the trade's counterpart.
+- `Bid`: Here, the taker has the option to make a different offer on the maker's original trade. For instance, if User A offers to trade X amount of token A for Y amount of token B, User B can make a bid, suggesting to trade X for Y minus 10. This introduces some flexibility into the trading process.
+
+### Objectives
+
+- `Permissionless`: The system operates without the involvement of third parties or any form of control over funds and transactions.
+Guarantee of Desired Exchange: Users can trust that the contract ensures a fair exchange, preventing instances where a user receives tokens without the corresponding promised exchange.
+- `Escrow Enabled`: The contract is equipped with an escrow mechanism, securely holding tokens to facilitate exchanges.
+- `Refundable`: Tokens are refundable from the escrow under specific conditions, such as timeouts or order/bid cancellations.
+- `Order Cancellation`: Users have the flexibility to cancel orders at any time, provided they have not yet been taken.
+- `Basic Orderbook`: The system maintains a basic orderbook, serving as a repository for orders and functioning as an order management system.
+- `Atomicity`: The contract guarantees that each token exchange is an all-or-nothing affair, either being a complete success or an utter failure, with no middle ground.
+
+### User roles
+
+### Order creation and execution
+
+### Order types
+
+### Bid process
+
+### Escrow mechanism
+
+### Implementation details
+
+### Handling data for query
+
+### Future improvements
+
+### Conclusion
