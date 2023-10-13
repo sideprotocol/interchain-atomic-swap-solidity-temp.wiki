@@ -21,9 +21,19 @@ Guarantee of Desired Exchange: Users can trust that the contract ensures a fair 
 
 ### User roles
 
+ - Maker: The maker is the user who initiates the trade, taking the first step in the process.
+ - Taker: The taker,on the other hand, is the user who responds to an existing trade, essentially becoming the trade's counterpart.
+ - Bidder: The taker who offer a different price for an order.
+
 ### Order creation and execution
 
+ - Make Order
+ - Take Order
+ - Cancel Order
+
 ### Order types
+
+
 
 ### Bid process
 
