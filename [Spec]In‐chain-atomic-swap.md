@@ -16,7 +16,6 @@ Guarantee of Desired Exchange: Users can trust that the contract ensures a fair 
 - `Escrow Enabled`: The contract is equipped with an escrow mechanism, securely holding tokens to facilitate exchanges.
 - `Refundable`: Tokens are refundable from the escrow under specific conditions, such as timeouts or order/bid cancellations.
 - `Order Cancellation`: Users have the flexibility to cancel orders at any time, provided they have not yet been taken.
-- `Basic Orderbook`: The system maintains a basic orderbook, serving as a repository for orders and functioning as an order management system.
 - `Atomicity`: The contract guarantees that each token exchange is an all-or-nothing affair, either being a complete success or an utter failure, with no middle ground.
 - `Bid Management`: To create a system that enables users to actively bid on existing orders, granting makers the freedom to select bids of their preference for order completion.
 
