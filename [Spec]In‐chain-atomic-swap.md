@@ -123,13 +123,20 @@ interface CancelSwapMsg {
 ```ts
 interface BidMsg {
   orderId: string,
+  status: string, // 1. waiting for accept, 2. complete, 3.cancel
   offerringToken: Coin,
   duration: u64,
   completeTimestamp: u64,
   creationTimestamp: u64
 }
 ```
-
+```ts
+interface ClaimBidMsg {
+  bidId: string,
+  completeTimestamp: u64,
+  creationTimestamp: u64
+}
+```
 ### Escrow mechanism
 
  - Maker send tokens to contract and locked. 
