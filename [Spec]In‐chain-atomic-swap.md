@@ -56,12 +56,10 @@ Guarantee of Desired Exchange: Users can trust that the contract ensures a fair 
 ```ts
 pub struct AtomicSwapOrder {
     pub id: String,
-    pub side: Side,
     pub maker: MakeSwapMsg,
     pub status: Status,
     pub taker: Option<TakeSwapMsg>,
-    pub allowBid: boolean,
-    pub highestBidOrder: string,
+    pub highestBid: String,
     // In seconds
     pub createTimestamp: u64,
     pub cancelTimestamp: Option<Timestamp>,
@@ -84,13 +82,22 @@ pub struct AtomicSwapOrder {
 
 ### Bid process
 
-**Definition**:
+** Properties **:
 
  - Anyone can bid for any open orders. if the order has specified desired recipient, then only he can bid for this old.
  - bid price should great than 0 and less than order price
  - bider should able to specified a duration for this offering. Maker can only accept the bid in that time window.
  - Don't support partial bid for now.
  - Unfinished bid order should be allowed to claim it's assets back
+
+** Process **
+
+ - Taker pick a order (he is interested), 
+ - Input a price and duration
+ - Deposit required tokens
+ - Submit the bider order.
+ - Maker receive bider orders and decide if she/he want to accept the price.
+
 
 ### Escrow mechanism
 
