@@ -29,21 +29,26 @@ Guarantee of Desired Exchange: Users can trust that the contract ensures a fair 
 
 #### Making a swap
 
-1. A maker creates an order on the maker chain with specified parameters (see type `MakeSwap`).  The maker's sell tokens are sent to the escrow address owned by the module. The order is saved on the maker chain.
-2. An `AtomicSwapPacketData` is relayed to the taker chain where in `onRecvPacket` the order is also saved on the taker chain.  
-3. A packet is subsequently relayed back for acknowledgement. A packet timeout or a failure during `onAcknowledgePacket` will result in a refund of the escrowed tokens.
+1. A maker creates an order transaction with selling tokens and the price. 
+2. The maker's sell tokens are sent to the escrow address owned by the contract. 
+3. The order is saved in contract.
+4. An order expiry will result in a refund of the escrowed tokens.
 
 #### Taking a swap
 
-1. A taker takes an order on the taker chain by triggering `TakeSwap`.  The taker's sell tokens are sent to the escrow address owned by the module.  An order cannot be taken if the current time is later than the `expirationTimestamp`.
-2. An `AtomicSwapPacketData` is relayed to the maker chain where in `onRecvPacket` the escrowed tokens are sent to the taker address on the maker chain.
-3. A packet is subsequently relayed back for acknowledgement. Upon acknowledgement escrowed tokens on the taker chain are sent to to the maker address on the taker chain. A packet timeout or a failure during `onAcknowledgePacket` will result in a refund of the escrowed tokens.
+1. A taker takes an order by sending a `TakeSwap` transaction. 
+2. The taker's sell tokens are sent to the escrow address owned by the contract. 
+3. if the taker's price is equate to order's price ,the contract sending Maker's selling tokens to taker and sending Taker's selling Token to maker. otherwise reject the take transaction and refund the taker's token.
+4. An order cannot be taken if the current time is later than the `expirationTimestamp`.
+
 
 #### Cancelling a swap
 
-1.  A maker cancels a previously created order.  Expired orders can also be cancelled.
-2.  An `AtomicSwapPacketData` is relayed to the taker chain where in `onRecvPacket` the order is cancelled on the taker chain. If the order is in the process of being taken (a packet with `TakeSwapMsg` is being relayed from the taker chain to the maker chain), the cancellation will be rejected.
-3.  A packet is relayed back where upon acknowledgement the order on the maker chain is also cancelled.  The refund only occurs if the taker chain confirmed the cancellation request.
+1.  A maker cancels a previously created order. Expired orders can also be cancelled.
+2.  An Order can only be cancel once. 
+3.  Tokens should be refunded when order is cancel.
+4.  An order can be also cancel if there are unfinished bidding orders. 
+5.  Maker can accept the bid order if the order has canceled.
 
 ### Order types
 
