@@ -50,9 +50,35 @@ Guarantee of Desired Exchange: Users can trust that the contract ensures a fair 
 4.  An order can be also cancel if there are unfinished bidding orders. 
 5.  Maker can accept the bid order if the order has canceled.
 
-### Order types
+### Data struct and types
 
+ -  Order: 
+```ts
+pub struct AtomicSwapOrder {
+    pub id: String,
+    pub side: Side,
+    pub maker: MakeSwapMsg,
+    pub status: Status,
+    pub taker: Option<TakeSwapMsg>,
+    // In seconds
+    pub create_timestamp: u64,
+    pub cancel_timestamp: Option<Timestamp>,
+    pub complete_timestamp: Option<Timestamp>,
+}
+```
 
+ - Make Transaction
+```ts
+{}
+```
+ - Take Transaction
+```ts
+{}
+```
+ - Cancel Transaction
+```ts
+{}
+```
 
 ### Bid process
 
