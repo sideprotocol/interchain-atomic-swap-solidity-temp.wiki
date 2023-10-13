@@ -82,7 +82,18 @@ pub struct AtomicSwapOrder {
 
 ### Bid process
 
+**Definition**:
+
+ - Anyone can bid for any open orders. if the order has specified desired recipient, then only he can bid for this old.
+ - bid price should great than 0 and less than order price
+ - bider should able to specified a duration for this offering. Maker can only accept the bid in that time window.
+ - Don't support partial bid for now.
+ - Unfinished bid order should be allowed to claim it's assets back
+
 ### Escrow mechanism
+
+ - Maker send tokens to contract and locked. 
+ <TODO: how solidity implement it>
 
 ### Implementation details
 
